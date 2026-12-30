@@ -7,14 +7,14 @@
 <rect x="300" y="82" width="20" height="20" rx="4" fill="#4954bb"/>
 <text x="330" y="99" font-size="20" font-weight="400" fill="#5a5f6b" text-anchor="start">With guardrails</text>
 <text x="40" y="154" font-size="25" font-weight="650" fill="#222326" text-anchor="start">OpsDesk: largest page</text>
-<text x="40" y="213" font-size="21" font-weight="500" fill="#222326" text-anchor="start"></text>
+<text x="40" y="213" font-size="21" font-weight="500" fill="#222326" text-anchor="start">OpsDesk</text>
 <rect x="180" y="184" width="586.18" height="23" rx="3" fill="#8a8f98"/>
 <text x="778.1818181818181" y="203" font-size="20" font-weight="600" fill="#222326" text-anchor="start">312 lines</text>
 <rect x="180" y="214" width="155.94" height="23" rx="3" fill="#4954bb"/>
 <text x="347.93939393939394" y="233" font-size="20" font-weight="600" fill="#222326" text-anchor="start">83 lines</text>
 <line x1="40" y1="252" x2="960" y2="252" stroke="#e0e3ea" stroke-width="1"/>
 <text x="40" y="294" font-size="25" font-weight="650" fill="#222326" text-anchor="start">Coursely: pages calling the API directly</text>
-<text x="40" y="353" font-size="21" font-weight="500" fill="#222326" text-anchor="start"></text>
+<text x="40" y="353" font-size="21" font-weight="500" fill="#222326" text-anchor="start">Coursely</text>
 <rect x="180" y="324" width="582.91" height="23" rx="3" fill="#8a8f98"/>
 <text x="774.9059829059829" y="343" font-size="20" font-weight="600" fill="#222326" text-anchor="start">11</text>
 <rect x="180" y="354" width="3" height="23" rx="3" fill="#4954bb"/>
