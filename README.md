@@ -20,86 +20,52 @@ flowchart TD
 
 ### The error tells the agent what to do
 
-Here's an example: the agent makes a store read the URL directly.
+Agents tend to keep adding to the same component. This is the task details page an agent wrote for TaskFlow without guardrails. It edits the task, manages its checklist, and handles comments: **403 lines** across the TypeScript file and its template.
 
-**Before**, in `course.store.ts`:
+**Without guardrails**, a trimmed outline of `src/app/features/task-detail/task-detail-page.ts` (233 lines):
 
 ```typescript
-import { ActivatedRoute } from '@angular/router';
 // ...
-
-withProps((store, route = inject(ActivatedRoute)) => ({
-  courseId: route.snapshot.paramMap.get('id'),
-})),
-```
-
-This is the error the agent gets:
-
-```text
-src/app/features/courses/course.store.ts
-  2:10  error  'ActivatedRoute' import from '@angular/router' is restricted. Stores don't read the router. Take the route param as a component signal input (withComponentInputBinding) and pass it to the store once in the constructor, e.g. `this.store.loadCourse(this.courseId)`, where the store method is an NgRx `signalMethod`  no-restricted-imports
-```
-
-**After**, the component receives the route parameter and passes it to the store:
-
-```typescript
-// course.store.ts
-withMethods((store) => {
-  const loadCourse = signalMethod<string>((courseId) => {
-    patchState(store, { courseId });
-  });
-  return { loadCourse };
-}),
-
-// course-page.ts
-export class CoursePage {
-  readonly courseId = input.required<string>();
-  protected readonly store = inject(CourseStore);
-
-  constructor() {
-    this.store.loadCourse(this.courseId);
-  }
-}
-```
-
-### Smaller pages, each with one job
-
-These are simplified illustrations based on the users pages from my OpsDesk experiment:
-
-**Without guardrails**, one page does all the work:
-
-```text
-export class UsersPage implements OnInit, AfterViewInit {
-  private readonly api = inject(MockApi);
-  // ... loading, error, search, and filter state
-
-  async load() { /* fetch users and handle errors */ }
-  applyFilters() { /* filter users */ }
-  toggleAll() { /* select or unselect every user */ }
-  async openCreate() { /* open the create dialog */ }
-  async openEdit() { /* open the edit dialog */ }
-  async changeRole() { /* update a user's role */ }
-  async bulkDeactivate() { /* confirm and deactivate users */ }
+export class TaskDetailPage {
+  private readonly api = inject(TaskFlowApi);
+  // ...
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
+  readonly task = signal<Task | null>(null);
+  // ...
+  async reload(id = this.taskId()): Promise<void> { /* ... */ }
+  addLabel(value: string): void { /* ... */ }
+  removeLabel(label: string): void { /* ... */ }
+  async save(): Promise<void> { /* ... */ }
+  async addChecklist(): Promise<void> { /* ... */ }
+  async toggleChecklist(itemId: string): Promise<void> { /* ... */ }
+  async removeChecklist(itemId: string): Promise<void> { /* ... */ }
+  async addComment(): Promise<void> { /* ... */ }
   // ...
 }
 ```
 
-**With guardrails**, the page puts smaller pieces together and leaves the rest to a store:
+Its separate template, `src/app/features/task-detail/task-detail-page.html`, adds **170 lines**.
 
-```typescript
-@Component({
-  // ...
-  template: `
-    <app-users-filters />
-    <app-users-table />
-    <mat-paginator ... />
-    <!-- ... -->
-  `,
-})
-export class UsersPage {
-  readonly store = inject(UsersStore);
-}
+Running the starter's lint on that TypeScript file reports this size error, along with other errors:
+
+```text
+src/app/features/task-detail/task-detail-page.ts
+  40:8  error  A component file stays at or under 200 lines. Split a large template into child components  agentic/component-max-lines
 ```
+
+**With guardrails**, a separate run built the same page as a **74-line** component. Each section became a child component, and a store holds the state and API calls:
+
+```text
+src/app/features/tasks/
+├── task-detail-page.ts      74 lines  page
+├── task-fields.ts           62 lines  task form
+├── checklist-panel.ts       53 lines  checklist
+├── comments-panel.ts        74 lines  comments
+└── task-detail.store.ts    105 lines  state and API calls
+```
+
+The page also uses three small validation schema files and shared components for the heading and loading and error states.
 
 ### The apps look similar. The code underneath doesn't.
 
