@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="734" viewBox="0 0 1000 734" role="img" aria-labelledby="title desc" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="title">Experiment results with and without guardrails</title><desc id="desc">OpsDesk largest page: 312 lines without guardrails, 83 with. Coursely: 11 pages call the API directly without guardrails; no component calls the API with guardrails. Bundle sizes: OpsDesk 671 kB to 549 kB, TaskFlow 691 kB to 616 kB, Coursely 756 kB to 343 kB.</desc>
+<rect x="1" y="1" width="998" height="732" rx="16" fill="#ffffff" stroke="#d8dbe1" stroke-width="2"/>
+<text x="40" y="55" font-size="32" font-weight="650" fill="#222326" text-anchor="start">Same prompt, different code</text>
+<rect x="40" y="82" width="20" height="20" rx="4" fill="#8a8f98"/>
+<text x="70" y="99" font-size="20" font-weight="400" fill="#5a5f6b" text-anchor="start">Without guardrails</text>
+<rect x="300" y="82" width="20" height="20" rx="4" fill="#4954bb"/>
+<text x="330" y="99" font-size="20" font-weight="400" fill="#5a5f6b" text-anchor="start">With guardrails</text>
+<text x="40" y="154" font-size="25" font-weight="650" fill="#222326" text-anchor="start">OpsDesk: largest page</text>
+<text x="40" y="213" font-size="21" font-weight="500" fill="#222326" text-anchor="start"></text>
+<rect x="180" y="184" width="586.18" height="23" rx="3" fill="#8a8f98"/>
+<text x="778.1818181818181" y="203" font-size="20" font-weight="600" fill="#222326" text-anchor="start">312 lines</text>
+<rect x="180" y="214" width="155.94" height="23" rx="3" fill="#4954bb"/>
+<text x="347.93939393939394" y="233" font-size="20" font-weight="600" fill="#222326" text-anchor="start">83 lines</text>
+<line x1="40" y1="252" x2="960" y2="252" stroke="#e0e3ea" stroke-width="1"/>
+<text x="40" y="294" font-size="25" font-weight="650" fill="#222326" text-anchor="start">Coursely: pages calling the API directly</text>
+<text x="40" y="353" font-size="21" font-weight="500" fill="#222326" text-anchor="start"></text>
+<rect x="180" y="324" width="582.91" height="23" rx="3" fill="#8a8f98"/>
+<text x="774.9059829059829" y="343" font-size="20" font-weight="600" fill="#222326" text-anchor="start">11</text>
+<rect x="180" y="354" width="3" height="23" rx="3" fill="#4954bb"/>
+<text x="195" y="373" font-size="20" font-weight="600" fill="#222326" text-anchor="start">0</text>
+<line x1="40" y1="392" x2="960" y2="392" stroke="#e0e3ea" stroke-width="1"/>
+<text x="40" y="434" font-size="25" font-weight="650" fill="#222326" text-anchor="start">Bundle size</text>
+<text x="40" y="493" font-size="21" font-weight="500" fill="#222326" text-anchor="start">OpsDesk</text>
+<rect x="180" y="464" width="520.02" height="23" rx="3" fill="#8a8f98"/>
+<text x="712.025" y="483" font-size="20" font-weight="600" fill="#222326" text-anchor="start">671 kB</text>
+<rect x="180" y="494" width="425.48" height="23" rx="3" fill="#4954bb"/>
+<text x="617.475" y="513" font-size="20" font-weight="600" fill="#222326" text-anchor="start">549 kB</text>
+<text x="40" y="569" font-size="21" font-weight="500" fill="#222326" text-anchor="start">TaskFlow</text>
+<rect x="180" y="540" width="535.52" height="23" rx="3" fill="#8a8f98"/>
+<text x="727.525" y="559" font-size="20" font-weight="600" fill="#222326" text-anchor="start">691 kB</text>
+<rect x="180" y="570" width="477.4" height="23" rx="3" fill="#4954bb"/>
+<text x="669.4" y="589" font-size="20" font-weight="600" fill="#222326" text-anchor="start">616 kB</text>
+<text x="40" y="645" font-size="21" font-weight="500" fill="#222326" text-anchor="start">Coursely</text>
+<rect x="180" y="616" width="585.9" height="23" rx="3" fill="#8a8f98"/>
+<text x="777.9" y="635" font-size="20" font-weight="600" fill="#222326" text-anchor="start">756 kB</text>
+<rect x="180" y="646" width="265.82" height="23" rx="3" fill="#4954bb"/>
+<text x="457.825" y="665" font-size="20" font-weight="600" fill="#222326" text-anchor="start">343 kB</text>
+<text x="40" y="704" font-size="17" font-weight="400" fill="#5a5f6b" text-anchor="start">Each section has its own scale. Coursely guardrails results are from the latest run.</text>
+</svg>

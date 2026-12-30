@@ -6,7 +6,113 @@ This starter comes from my [Agentic Angular](https://zoaibkhan.com/agentic-angul
 
 ## Why these rules exist
 
-I gave an AI agent the same prompt twice for each of three apps: once in a default Angular app and once with these guardrails. Both versions of each app worked. The difference was in how they were built:
+> **Rough draft, to be rewritten:** AI agents write Angular code that works, but not code I'd merge: logic piles up in components, API calls end up everywhere, and every feature uses a different pattern. Longer prompts and rules files didn't fix it. Lint errors did.
+
+**Instructions are suggestions. Lint errors aren't.** You can keep adding rules to a long `AGENTS.md` or a set of Cursor rules, and the agent can still overlook them. I keep my written instructions short and put the rules that matter into lint. The agent can't pass lint until it fixes what it broke.
+
+```mermaid
+flowchart TD
+    A[Agent writes code] --> B[Lint fails]
+    B --> C[Error message explains the fix]
+    C --> D[Agent fixes the code]
+    D --> E[Lint passes]
+```
+
+### The error tells the agent what to do
+
+Here's an example: the agent makes a store read the URL directly.
+
+**Before**, in `course.store.ts`:
+
+```typescript
+import { ActivatedRoute } from '@angular/router';
+// ...
+
+withProps((store, route = inject(ActivatedRoute)) => ({
+  courseId: route.snapshot.paramMap.get('id'),
+})),
+```
+
+This is the error the agent gets:
+
+```text
+src/app/features/courses/course.store.ts
+  2:10  error  'ActivatedRoute' import from '@angular/router' is restricted. Stores don't read the router. Take the route param as a component signal input (withComponentInputBinding) and pass it to the store once in the constructor, e.g. `this.store.loadCourse(this.courseId)`, where the store method is an NgRx `signalMethod`  no-restricted-imports
+```
+
+**After**, the component receives the route parameter and passes it to the store:
+
+```typescript
+// course.store.ts
+withMethods((store) => {
+  const loadCourse = signalMethod<string>((courseId) => {
+    patchState(store, { courseId });
+  });
+  return { loadCourse };
+}),
+
+// course-page.ts
+export class CoursePage {
+  readonly courseId = input.required<string>();
+  protected readonly store = inject(CourseStore);
+
+  constructor() {
+    this.store.loadCourse(this.courseId);
+  }
+}
+```
+
+### Smaller pages, each with one job
+
+These are simplified illustrations based on the users pages from my OpsDesk experiment:
+
+**Without guardrails**, one page does all the work:
+
+```text
+export class UsersPage implements OnInit, AfterViewInit {
+  private readonly api = inject(MockApi);
+  // ... loading, error, search, and filter state
+
+  async load() { /* fetch users and handle errors */ }
+  applyFilters() { /* filter users */ }
+  toggleAll() { /* select or unselect every user */ }
+  async openCreate() { /* open the create dialog */ }
+  async openEdit() { /* open the edit dialog */ }
+  async changeRole() { /* update a user's role */ }
+  async bulkDeactivate() { /* confirm and deactivate users */ }
+  // ...
+}
+```
+
+**With guardrails**, the page puts smaller pieces together and leaves the rest to a store:
+
+```typescript
+@Component({
+  // ...
+  template: `
+    <app-users-filters />
+    <app-users-table />
+    <mat-paginator ... />
+    <!-- ... -->
+  `,
+})
+export class UsersPage {
+  readonly store = inject(UsersStore);
+}
+```
+
+### The apps look similar. The code underneath doesn't.
+
+![OpsDesk dashboards built without and with guardrails, with the largest page at 312 lines and 83 lines respectively](docs/images/opsdesk-comparison.png)
+
+### What I saw in the experiment
+
+I gave an AI agent the same prompt twice for each of three apps: once in a default Angular app and once with these guardrails.
+
+![Bar charts comparing OpsDesk page size, Coursely API calls, and bundle sizes across OpsDesk, TaskFlow, and Coursely](docs/images/experiment-results.svg)
+
+<details>
+<summary>Experiment details</summary>
 
 | App                                  | Without guardrails                            | With guardrails                           |
 | ------------------------------------ | --------------------------------------------- | ----------------------------------------- |
@@ -15,6 +121,17 @@ I gave an AI agent the same prompt twice for each of three apps: once in a defau
 | Coursely (learning management admin) | 11 pages call the API directly, 756 kB bundle | No component calls the API, 343 kB bundle |
 
 These are individual runs, not a benchmark. The guardrails builds needed extra fix-up rounds to satisfy lint, and the starter does not include design guidance. Lint checks the structure of the code, so still run tests and check the app in a browser.
+
+- Coursely's guardrails numbers are from the latest run.
+- One earlier Coursely guardrails run booted to a blank page.
+
+</details>
+
+### How I decide where a rule goes
+
+1. **Rules are enforced, not suggested.** If lint can check it, lint does.
+2. **Docs cover only what lint can't.** [CODING-STANDARDS.md](CODING-STANDARDS.md) is for decisions that need judgment.
+3. **Every error message teaches the fix.** My custom rules tell the agent what to do instead.
 
 ## Quick start
 
