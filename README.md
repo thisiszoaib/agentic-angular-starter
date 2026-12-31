@@ -6,7 +6,7 @@ This starter comes from my [Agentic Angular](https://zoaibkhan.com/agentic-angul
 
 ## Why these rules exist
 
-> **Rough draft, to be rewritten:** AI agents write Angular code that works, but not code I'd merge: logic piles up in components, API calls end up everywhere, and every feature uses a different pattern. Longer prompts and rules files didn't fix it. Lint errors did.
+AI agents write Angular code that works, but not code I'd merge: logic piles up in components, API calls end up everywhere, and every feature uses a different pattern. Longer prompts and rules files didn't fix it. Lint errors did.
 
 **Instructions are suggestions. Lint errors aren't.** You can keep adding rules to a long `AGENTS.md` or a set of Cursor rules, and the agent can still overlook them. I keep my written instructions short and put the rules that matter into lint. The agent can't pass lint until it fixes what it broke.
 
